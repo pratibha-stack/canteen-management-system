@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canteen Management System | EDA + FSD + DBMS Project</title>
+<style>
+  :root{--primary:#e8590c;--dark:#1f2937;--muted:#6b7280;--bg:#f6f7fb;--card:#fff;--border:#e5e7eb}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 24px;z-index:10}
+  nav .logo{font-weight:700;color:var(--primary);font-size:1.1rem}
+  nav a{margin-left:16px;color:var(--dark);text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--primary)}
+  .hero{background:linear-gradient(135deg,#e8590c,#f59f00);color:#fff;text-align:center;padding:70px 20px}
+  .hero h1{margin:0 0 10px;font-size:2.4rem}
+  .hero p{max-width:650px;margin:0 auto 22px;font-size:1.1rem}
+  .btn{display:inline-block;background:#fff;color:var(--primary);padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+  section{max-width:1050px;margin:0 auto;padding:46px 20px}
+  h2{margin:0 0 6px;font-size:1.7rem}
+  h2::after{content:"";display:block;width:50px;height:4px;background:var(--primary);border-radius:3px;margin-top:6px}
+  .sub{color:var(--muted);margin:10px 0 22px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .stat .v{font-size:1.8rem;font-weight:700;color:var(--primary)}
+  .stat .l{color:var(--muted);font-size:.88rem}
+  .bar-row{margin-bottom:10px;font-size:.9rem}
+  .track{background:#f1f5f9;border-radius:6px;height:14px;overflow:hidden;margin-top:3px}
+  .fill{background:var(--primary);height:100%;border-radius:6px;width:0;transition:width 1s}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;font-size:.9rem}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left}
+  th{background:#f9fafb}
+  code,pre{background:#111827;color:#e5e7eb;border-radius:8px}
+  pre{padding:14px;overflow-x:auto;font-size:.85rem}
+  .tag{display:inline-block;background:#fff1e6;color:var(--primary);padding:2px 10px;border-radius:12px;font-size:.8rem;margin:2px}
+  .team .avatar{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;margin-bottom:8px}
+  footer{background:var(--dark);color:#cbd5e1;text-align:center;padding:22px;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">🍽️ Canteen Management System</span>
+  <div>
+    <a href="#about">About</a><a href="#dataset">Dataset</a><a href="#eda">EDA</a>
+    <a href="#fsd">FSD</a><a href="#dbms">DBMS</a><a href="#team">Team</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Canteen Management System</h1>
+  <p>A combined EDA, Full Stack Development and DBMS project that analyses 50,000 canteen orders and manages menu, orders and inventory.</p>
+  <a class="btn" href="#eda">View Analysis</a>
+</header>
+
+<section id="about">
+  <h2>Problem Statement</h2>
+  <p class="sub">Why this project?</p>
+  <p>College canteens handle hundreds of orders a day, but orders, stock and sales are often tracked by hand. This causes long queues at peak hours, wasted food, items running out unexpectedly, and no clear picture of what sells. This project analyses canteen data to find those patterns, and builds a system to manage menu, orders and inventory in one place.</p>
+  <div class="cards" style="margin-top:18px">
+    <div class="card"><h3>📊 EDA</h3>Explore sales, peak hours, payment modes, ratings and data quality.</div>
+    <div class="card"><h3>💻 FSD</h3>Web app to browse the menu, place orders and view the dashboard.</div>
+    <div class="card"><h3>🗄️ DBMS</h3>Relational database with tables for menu, orders and inventory, plus SQL queries.</div>
+  </div>
+</section>
+
+<section id="dataset">
+  <h2>Dataset</h2>
+  <p class="sub">Three CSV files</p>
+  <div class="cards">
+    <div class="card stat"><div class="v" data-count="50000">0</div><div class="l">Orders (1 Jul – 30 Nov 2026)</div></div>
+    <div class="card stat"><div class="v" data-count="25">0</div><div class="l">Menu items</div></div>
+    <div class="card stat"><div class="v" data-count="3">0</div><div class="l">Categories: Drinks, Meals, Snacks</div></div>
+    <div class="card stat"><div class="v" data-count="3">0</div><div class="l">Suppliers</div></div>
+  </div>
+  <br>
+  <table>
+    <tr><th>File</th><th>Main columns</th></tr>
+    <tr><td>canteen_orders_50000.csv</td><td>Order_ID, Order_Date, Order_Time, Food_Item, Category, Quantity, Price, Total_Amount, Payment_Mode, Order_Status, Rating</td></tr>
+    <tr><td>menu.csv</td><td>menu_id, item_name, category, price, is_veg, available</td></tr>
+    <tr><td>inventory_50000.csv</td><td>menu_id, item_name, opening_stock, quantity_sold, wastage, closing_stock, reorder_level, unit_cost, supplier, stock_status</td></tr>
+  </table>
+  <p><strong>Data quality:</strong> no missing values in the order columns except <em>Rating</em> (5,089 blank, mostly cancelled or pending orders), no duplicate Order_IDs.</p>
+</section>
+
+<section id="eda">
+  <h2>EDA Findings</h2>
+  <p class="sub">Key insights from the 50,000 orders</p>
+  <div class="cards">
+    <div class="card stat"><div class="v">₹26.6L</div><div class="l">Revenue from completed orders</div></div>
+    <div class="card stat"><div class="v">₹59</div><div class="l">Average order value</div></div>
+    <div class="card stat"><div class="v">3.87</div><div class="l">Average rating (out of 5)</div></div>
+    <div class="card stat"><div class="v">89.8%</div><div class="l">Orders completed</div></div>
+  </div>
+  <br>
+  <div class="two">
+    <div class="card"><h3>Revenue by category</h3>
+      <div class="bar-row">Meals — ₹14.58L<div class="track"><div class="fill" data-w="100"></div></div></div>
+      <div class="bar-row">Snacks — ₹7.84L<div class="track"><div class="fill" data-w="54"></div></div></div>
+      <div class="bar-row">Drinks — ₹4.19L<div class="track"><div class="fill" data-w="29"></div></div></div>
+    </div>
+    <div class="card"><h3>Payment mode</h3>
+      <div class="bar-row">UPI — 55.2%<div class="track"><div class="fill" data-w="100"></div></div></div>
+      <div class="bar-row">Cash — 35.0%<div class="track"><div class="fill" data-w="63"></div></div></div>
+      <div class="bar-row">Card — 9.8%<div class="track"><div class="fill" data-w="18"></div></div></div>
+    </div>
+    <div class="card"><h3>Top 5 items by quantity sold</h3>
+      <div class="bar-row">Tea — 5,396<div class="track"><div class="fill" data-w="100"></div></div></div>
+      <div class="bar-row">Vada Pav — 5,376<div class="track"><div class="fill" data-w="99"></div></div></div>
+      <div class="bar-row">Samosa — 4,886<div class="track"><div class="fill" data-w="91"></div></div></div>
+      <div class="bar-row">French Fries — 4,553<div class="track"><div class="fill" data-w="84"></div></div></div>
+      <div class="bar-row">Coffee — 3,388<div class="track"><div class="fill" data-w="63"></div></div></div>
+    </div>
+    <div class="card"><h3>Completed orders by hour</h3>
+      <div class="bar-row">8 AM — 5,384<div class="track"><div class="fill" data-w="62"></div></div></div>
+      <div class="bar-row">9 AM — 4,801<div class="track"><div class="fill" data-w="55"></div></div></div>
+      <div class="bar-row">12 PM — 8,276<div class="track"><div class="fill" data-w="95"></div></div></div>
+      <div class="bar-row">1 PM — 8,754 (peak)<div class="track"><div class="fill" data-w="100"></div></div></div>
+      <div class="bar-row">3 PM — 2,394<div class="track"><div class="fill" data-w="27"></div></div></div>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">Takeaways</h3>
+  <ul>
+    <li>Lunch (12–2 PM) is the busiest period, so staffing and stock should be highest then.</li>
+    <li>Meals bring in more than half of all revenue, while Tea and Vada Pav sell the most units.</li>
+    <li>UPI is the most used payment mode, so a working digital payment system matters.</li>
+    <li>12 inventory items were at or below their reorder level.</li>
+  </ul>
+</section>
+
+<section id="fsd">
+  <h2>FSD – Web Application</h2>
+  <p class="sub">Frontend features</p>
+  <div class="cards">
+    <div class="card"><h3>Menu & Order</h3>Search, filter by category and veg/non-veg, add to cart, choose payment mode.</div>
+    <div class="card"><h3>Order Management</h3>Track Pending, Completed and Cancelled orders.</div>
+    <div class="card"><h3>Inventory</h3>Live stock levels with reorder alerts.</div>
+    <div class="card"><h3>Dashboard</h3>Revenue, items sold and top items.</div>
+  </div>
+  <p style="margin-top:14px">
+    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+    <span class="tag">localStorage</span><span class="tag">Responsive design</span>
+  </p>
+</section>
+
+<section id="dbms">
+  <h2>DBMS – Database Design</h2>
+  <p class="sub">Tables and a sample query</p>
+  <table>
+    <tr><th>Table</th><th>Key columns</th></tr>
+    <tr><td>menu</td><td><b>menu_id (PK)</b>, item_name, category, price, is_veg, available</td></tr>
+    <tr><td>orders</td><td><b>order_id (PK)</b>, order_date, order_time, menu_id (FK), quantity, total_amount, payment_mode, order_status, rating</td></tr>
+    <tr><td>inventory</td><td><b>inventory_id (PK)</b>, menu_id (FK), opening_stock, quantity_sold, wastage, closing_stock, reorder_level, supplier</td></tr>
+  </table>
+  <p><strong>Sample query – top 5 items by revenue:</strong></p>
+<pre>SELECT m.item_name, SUM(o.total_amount) AS revenue
+FROM orders o
+JOIN menu m ON o.menu_id = m.menu_id
+WHERE o.order_status = 'Completed'
+GROUP BY m.item_name
+ORDER BY revenue DESC
+LIMIT 5;</pre>
+</section>
+
+<section id="team" class="team">
+  <h2>Team</h2>
+  <p class="sub">Replace the names below with your team members</p>
+  <div class="cards">
+    <div class="card"><div class="avatar">A</div><h3>Member 1</h3>EDA</div>
+    <div class="card"><div class="avatar">B</div><h3>Member 2</h3>Full Stack Development</div>
+    <div class="card"><div class="avatar">C</div><h3>Member 3</h3>DBMS</div>
+  </div>
+</section>
+
+<footer>Canteen Management System · EDA + FSD + DBMS Course Project · 2026</footer>
+
+<script>
+  // Count-up numbers
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const target = +el.dataset.count; let n = 0;
+    const step = Math.max(1, Math.round(target / 60));
+    const t = setInterval(() => {
+      n = Math.min(target, n + step);
+      el.textContent = n.toLocaleString();
+      if (n >= target) clearInterval(t);
+    }, 20);
+  });
+  // Animate bars when visible
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.width = e.target.dataset.w + "%"; io.unobserve(e.target); }
+    });
+  });
+  document.querySelectorAll(".fill").forEach(b => io.observe(b));
+</script>
+</body>
+</html>
